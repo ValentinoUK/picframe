@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.valentinouk.picframe",
+  "name": "PicFrame",
+  "version": "0.3.3",
+  "author": "Anjo (ValentinoUK)",
+  "license": "MIT",
+  "description": "A multilingual desktop photo frame with fourteen styles, live theme colours, responsive sizing and private local slideshows.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "PicFrame",
+    "description": "Open PicFrame settings",
+    "category": "Widgets",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "homepage": "https://github.com/ValentinoUK/picframe"
+}

@@ -2,9 +2,13 @@
 
 Maintainer: Anjo (ValentinoUK).
 
-**Your photos. Your desktop. / Deine Bilder. Dein Desktop.**
+**Your photos. Your desktop. Your memories.**
 
-PicFrame is a multilingual local photo-frame plugin for Omarchy Quattro (target: 4.5 / 4.6). Version 0.3.3 is a development preview. Successfully tested by the maintainer on Omarchy 4.6, including language switching and photo selection. Further compatibility testing is ongoing. The source was created with AI assistance; review it before use or publication.
+![PicFrame on Omarchy, with frame settings and a black-and-white portrait](preview.png)
+
+The preview shows the tested 0.3.3 interface; the portrait is AI-generated.
+
+PicFrame is a multilingual local photo-frame plugin for Omarchy Quattro (target: 4.5 / 4.6). Version 0.3.4 is the Marketplace Edition candidate. Version 0.3.3 was successfully tested by the maintainer on Omarchy 4.6, including language switching and photo selection. The new vertical bar layout still requires a live test. The source was created with AI assistance; review it before use or publication.
 
 ## About PicFrame
 
@@ -25,6 +29,7 @@ That is how PicFrame came to be. Technology should do more than work well; it sh
 - Local slideshow, 5–600 seconds; previous/next; original files stay untouched.
 - Drag to reposition, scroll to resize, choose a monitor, lock position, hide/show, crop/fit, portrait/square/landscape, opacity and monochrome.
 - German, English, French, Brazilian Portuguese and Spanish, automatic system language or manual selection. Native file dialogs follow the desktop's Qt locale.
+- The bar icon uses a compact square slot when `root.vertical` is true, and retains the native horizontal layout otherwise. The native Omarchy button handles theme colours and interaction; the settings window is independent of the bar edge.
 - No network, API keys, sudo, external helper daemon or extra Quickshell instance. A local configuration file stores selected file paths, not copies of photos.
 
 ## Install from GitHub
@@ -91,7 +96,7 @@ If needed, restart the shell using `omarchy restart shell`. The settings file is
 
 PicFrame ist ein lokaler Bilderrahmen für Omarchy mit vierzehn Designvorlagen. Wähle Fotos oder einen Ordner, stelle Größe, Deckkraft, Format und Bildwechsel ein. Ziehe den Rahmen mit der Maus und verwende das Mausrad zum Skalieren. Rechtsklick oder Doppelklick öffnet die Einstellungen. Die Sprache kann im Einstellungsfenster zwischen Deutsch, Englisch, Französisch, brasilianischem Portugiesisch, Spanisch und Systemsprache gewechselt werden. Eine Monitorauswahl ist enthalten. Die Rahmen „Adaptives Glas“ und „Systemdesign“ übernehmen die aktuellen Hintergrund- und Akzentfarben von Omarchy. Die Glas-Deckkraft ist separat einstellbar. Die automatische Größe richtet sich nach der Bildschirmbreite und wird auf die verfügbare Fläche begrenzt. Bestehende Einstellungen bleiben beim Update erhalten; die automatische Größe kann bei einer älteren Konfiguration manuell aktiviert werden. Es handelt sich um Transparenz, nicht um Hintergrundunschärfe oder eine Farbanalyse des Fotos. Die Fotos bleiben unverändert und werden nicht hochgeladen.
 
-Der interaktive Installer fragt die Position des Symbols in der oberen Leiste ab: links, Mitte links, Mitte rechts, rechts oder Standard. Das Symbol wird am Ende der gewählten Gruppe platziert, sofern die Shell dies unterstützt. Im Einstellungsfenster stehen neun Schnellpositionen für den Bilderrahmen auf dem gewählten Monitor zur Verfügung. Installation, Deaktivierung und Entfernung siehe oben. Version 0.3.3 ist eine Testversion. Vor Veröffentlichung müssen Bilddialoge, Speichern, Mausbedienung, Neustart, mehrere Monitore und Zusammenspiel mit anderen Desktop-Widgets auf einem echten Omarchy-System überprüft werden.
+Der interaktive Installer fragt die Position des Symbols in der oberen Leiste ab: links, Mitte links, Mitte rechts, rechts oder Standard. Das Symbol wird am Ende der gewählten Gruppe platziert, sofern die Shell dies unterstützt. Im Einstellungsfenster stehen neun Schnellpositionen für den Bilderrahmen auf dem gewählten Monitor zur Verfügung. Installation, Deaktivierung und Entfernung siehe oben. Version 0.3.3 wurde vom Entwickler unter Omarchy 4.6 mit erfolgreicher Sprach- und Bilderauswahl getestet. Version 0.3.4 ergänzt die kompakte Darstellung in vertikalen Leisten. Der praktische Test dieser Änderung sowie weitere Kompatibilitätstests stehen noch aus.
 
 ### Die Idee hinter PicFrame
 
@@ -168,8 +173,15 @@ That is how PicFrame came to be. Technology can have a heart, too. I want to sha
 
 Yours, Anjo ❤️
 
-## Development checks (0.3.3)
+## Development checks (0.3.4)
 
 Run `bash check-local.sh` on Omarchy to validate the manifest and QML. The script creates a temporary import alias for the `qs` namespace used by Quickshell. It removes the temporary directory afterwards. It does not install or activate the plugin. Run `node tests/model.test.cjs` for pure JavaScript model tests. A successful static check is not a substitute for a live desktop test.
 
 Version 0.3.3 uses a directly instantiated FolderListModel rather than assigning Loader.item (QObject) to a typed property. A known Quickshell tooling warning about PanelWindow being uncreatable can remain; see https://github.com/quickshell-mirror/quickshell/issues/543. Runtime testing is still required.
+
+### 0.3.4 Marketplace Edition candidate
+
+- Use `root.vertical` to switch the native bar button to a square slot for vertical bars.
+- Preserve the existing horizontal size and settings IPC.
+- Include the maintainer’s desktop preview and record the 0.3.3 live test.
+- Test left and right bar positions and transparent themes locally before claiming compatibility.

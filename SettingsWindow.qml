@@ -113,7 +113,7 @@ Window {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
                         color: win.c.themeForeground
-                        text: "PicFrame 0.3.3 · MIT · " + win.c.t("Kostenlos und quelloffen", "Free and open source")
+                        text: "PicFrame 0.3.4 · MIT · " + win.c.t("Kostenlos und quelloffen", "Free and open source")
                         font.pixelSize: 12
                     }
                 }

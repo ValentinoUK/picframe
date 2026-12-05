@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.valentinouk.picframe",
   "name": "PicFrame",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "author": "Anjo (ValentinoUK)",
   "license": "MIT",
   "description": "A multilingual desktop photo frame with fourteen styles, live theme colours, responsive sizing and private local slideshows.",
